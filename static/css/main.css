@@ -3978,7 +3978,32 @@ body.is-preload #sidebar nav ul li {
 
 @media screen and (max-width: 736px) {
   #sidebar {
-    display: none;
+    height: 3em;
+    line-height: 3em;
+  }
+
+  #sidebar > .inner {
+    justify-content: center;
+  }
+
+  #sidebar nav ul {
+    width: 100%;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+  }
+
+  #sidebar nav ul li {
+    margin: 0;
+  }
+
+  #sidebar nav a {
+    font-size: 0.7em;
+    letter-spacing: 0.08em;
+    padding: 0 0.35em;
+  }
+
+  #wrapper {
+    padding-top: 3em;
   }
 }
 
