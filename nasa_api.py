@@ -17,10 +17,13 @@ def fetch_asteroids(date):
 
 
 def format_asteroid_info(asteroid):
+    approach = asteroid['close_approach_data'][0]
+
     return {
         'name': asteroid['name'],
         'hazardous': asteroid['is_potentially_hazardous_asteroid'],
-        'distance_km': float(asteroid['close_approach_data'][0]["miss_distance"]['kilometers'])
+        'distance_km': float(approach["miss_distance"]['kilometers']),
+        'velocity_kmh': float(approach["relative_velocity"]['kilometers_per_hour'])
     }
 
 

@@ -8,9 +8,17 @@
   <body>
     <h1>🚀 Space Defender</h1>
     <p>Near Earth Object Explorer</p>
+    <form method="POST">
+      <label for="date">Choose date:</label>
+      <input type="date" id="date" name="date" value="{{selected_date}}" />
+      <button type="submit">Search</button>
+    </form>
     <ul>
       {% for asteroid in asteroid_list %}
-      <li>{{ asteroid.name }} - {{ asteroid.distance_km }} km</li>
+      <li>
+        {{ asteroid.name }} - {{ asteroid.distance_km }} km -
+        {{asteroid.hazardous}} - {{asteroid.velocity_kmh}} km/h
+      </li>
       {% endfor %}
     </ul>
   </body>
