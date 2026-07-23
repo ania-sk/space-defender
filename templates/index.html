@@ -30,9 +30,9 @@
         <nav>
           <ul>
             <li><a href="#intro">Home</a></li>
-            <li><a href="#one">Asteroids</a></li>
-            <li><a href="#two">Dangerous abjects</a></li>
-            <li><a href="#three">About</a></li>
+            <li><a href="#asteroids">Top Asteroids</a></li>
+            <li><a href="#stats">Statistics</a></li>
+            <li><a href="#allasteroids">All asteroids</a></li>
           </ul>
         </nav>
       </div>
@@ -48,14 +48,20 @@
             Near Earth Object Explorer<br />
             Track asteroids approaching Earth using NASA data
           </p>
+          <p>
+            Showing objects for:
+            <strong>{{ selected_date }}</strong>
+          </p>
           <ul class="actions">
-            <li><a href="#one" class="button scrolly">Learn more</a></li>
+            <li>
+              <a href="#asteroids" class="button scrolly">Explore asteroids</a>
+            </li>
           </ul>
         </div>
       </section>
 
-      <!-- One -->
-      <section id="one" class="wrapper style2 spotlights">
+      <!-- asteroids -->
+      <section id="asteroids" class="wrapper style2 spotlights">
         <section>
           <a href="#" class="image"
             ><img
@@ -65,15 +71,26 @@
           /></a>
           <div class="content">
             <div class="inner">
-              <h2>Sed ipsum dolor</h2>
+              <h2>Closest asteroid</h2>
+              <p>{{ top_asteroids["closest"].name }}</p>
               <p>
-                Phasellus convallis elit id ullamcorper pulvinar. Duis aliquam
-                turpis mauris, eu ultricies erat malesuada quis. Aliquam
-                dapibus.
+                Distance: {{ top_asteroids["closest"].distance_km |
+                number_format }} km
               </p>
-              <ul class="actions">
-                <li><a href="generic.html" class="button">Learn more</a></li>
-              </ul>
+
+              <p>
+                Velocity: {{top_asteroids["closest"].velocity_kmh |
+                number_format}} km/h
+              </p>
+              <p>
+                Diameter: {{ top_asteroids["closest"].diameter_min_m |
+                number_format}} - {{ top_asteroids["closest"].diameter_max_m |
+                number_format}} m
+              </p>
+              <p>
+                {% if top_asteroids["closest"].hazardous %} ⚠️ Hazardous {% else
+                %} 🟢 Safe {% endif %}
+              </p>
             </div>
           </div>
         </section>
@@ -86,15 +103,26 @@
           /></a>
           <div class="content">
             <div class="inner">
-              <h2>Feugiat consequat</h2>
+              <h2>Largest asteroid</h2>
+              <p>{{ top_asteroids["largest"].name }}</p>
               <p>
-                Phasellus convallis elit id ullamcorper pulvinar. Duis aliquam
-                turpis mauris, eu ultricies erat malesuada quis. Aliquam
-                dapibus.
+                Distance: {{ top_asteroids["largest"].distance_km |
+                number_format }} km
               </p>
-              <ul class="actions">
-                <li><a href="generic.html" class="button">Learn more</a></li>
-              </ul>
+
+              <p>
+                Velocity: {{top_asteroids["largest"].velocity_kmh |
+                number_format}} km/h
+              </p>
+              <p>
+                Diameter: {{ top_asteroids["largest"].diameter_min_m |
+                number_format}} - {{ top_asteroids["largest"].diameter_max_m |
+                number_format}} m
+              </p>
+              <p>
+                {% if top_asteroids["largest"].hazardous %} ⚠️ Hazardous {% else
+                %} 🟢 Safe {% endif %}
+              </p>
             </div>
           </div>
         </section>
@@ -107,29 +135,39 @@
           /></a>
           <div class="content">
             <div class="inner">
-              <h2>Ultricies aliquam</h2>
+              <h2>Fastest asteroid</h2>
+              <p>{{ top_asteroids["fastest"].name }}</p>
+
               <p>
-                Phasellus convallis elit id ullamcorper pulvinar. Duis aliquam
-                turpis mauris, eu ultricies erat malesuada quis. Aliquam
-                dapibus.
+                Distance: {{ top_asteroids["fastest"].distance_km |
+                number_format }} km
               </p>
-              <ul class="actions">
-                <li><a href="generic.html" class="button">Learn more</a></li>
-              </ul>
+
+              <p>
+                Velocity: {{top_asteroids["fastest"].velocity_kmh |
+                number_format}} km/h
+              </p>
+              <p>
+                Diameter: {{ top_asteroids["fastest"].diameter_min_m |
+                number_format}} - {{ top_asteroids["fastest"].diameter_max_m |
+                number_format}} m
+              </p>
+              <p>
+                {% if top_asteroids["fastest"].hazardous %} ⚠️ Hazardous {% else
+                %} 🟢 Safe {% endif %}
+              </p>
             </div>
           </div>
         </section>
       </section>
 
-      <!-- Two -->
-      <section id="two" class="wrapper style3 fade-up">
+      <!-- stats -->
+      <section id="stats" class="wrapper style3 fade-up">
         <div class="inner">
-          <h2>What we do</h2>
+          <h2>Mission data</h2>
           <p>
-            Phasellus convallis elit id ullamcorper pulvinar. Duis aliquam
-            turpis mauris, eu ultricies erat malesuada quis. Aliquam dapibus,
-            lacus eget hendrerit bibendum, urna est aliquam sem, sit amet
-            imperdiet est velit quis lorem.
+            Explore near Earth objects detected by NASA. Analyze their distance,
+            speed and size.
           </p>
           <div class="features">
             <section>
@@ -187,15 +225,13 @@
         </div>
       </section>
 
-      <!-- Three -->
-      <section id="three" class="wrapper style1 fade-up">
+      <!-- all asteroids -->
+      <section id="allasteroids" class="wrapper style1 fade-up">
         <div class="inner">
-          <h2>Get in touch</h2>
+          <h2>About Space Defender</h2>
           <p>
-            Phasellus convallis elit id ullamcorper pulvinar. Duis aliquam
-            turpis mauris, eu ultricies erat malesuada quis. Aliquam dapibus,
-            lacus eget hendrerit bibendum, urna est aliquam sem, sit amet
-            imperdiet est velit quis lorem.
+            Space Defender is a web application that uses NASA's Near Earth
+            Object API to display information about asteroids approaching Earth.
           </p>
           <div class="split style1">
             <section>

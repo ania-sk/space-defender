@@ -48,10 +48,6 @@ def sort_asteroids_by_distance(asteroids):
 
 
 def sort_asteroids_by_diameter(asteroids):
-    print([
-        (asteroid['name'], asteroid['diameter_max_m'])
-        for asteroid in asteroids
-    ])
     return sorted(
         asteroids,
         key=lambda asteroid: asteroid['diameter_max_m'],
@@ -65,6 +61,14 @@ def sort_asteroids_by_velocity(asteroids):
         key=lambda asteroid: asteroid['velocity_kmh'],
         reverse=True
     )
+
+
+def get_top_asteroids(asteroids):
+    return {
+        "closest": sort_asteroids_by_distance(asteroids)[0],
+        "largest": sort_asteroids_by_diameter(asteroids)[0],
+        "fastest": sort_asteroids_by_velocity(asteroids)[0]
+    }
 
 
 def sort_asteroids(asteroids, sort_option):
