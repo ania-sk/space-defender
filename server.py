@@ -11,7 +11,7 @@ def home():
     sort_option = "distance"
 
     if request.method == "POST":
-        selected_date = request.form.get('date')
+        selected_date = request.form.get('date') or selected_date
         sort_option = request.form.get('sort', 'distance')
 
     asteroids = fetch_asteroids(selected_date)
