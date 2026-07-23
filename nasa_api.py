@@ -24,10 +24,10 @@ def format_asteroid_info(asteroid):
     return {
         'name': asteroid['name'],
         'hazardous': asteroid['is_potentially_hazardous_asteroid'],
-        'distance_km': format_number(float(approach["miss_distance"]['kilometers'])),
-        'velocity_kmh': format_number(float(approach["relative_velocity"]['kilometers_per_hour'])),
-        'diameter_min_m': format_number(float(diameter['estimated_diameter_min'])),
-        'diameter_max_m': format_number(float(diameter['estimated_diameter_max']))
+        'distance_km': float(approach["miss_distance"]['kilometers']),
+        'velocity_kmh': float(approach["relative_velocity"]['kilometers_per_hour']),
+        'diameter_min_m': float(diameter['estimated_diameter_min']),
+        'diameter_max_m': float(diameter['estimated_diameter_max'])
     }
 
 
@@ -47,5 +47,31 @@ def sort_asteroids_by_distance(asteroids):
     )
 
 
-def format_number(number):
-    return f"{number:,.0f}".replace(",", " ")
+def sort_asteroids_by_diameter(asteroids):
+    print([
+        (asteroid['name'], asteroid['diameter_max_m'])
+        for asteroid in asteroids
+    ])
+    return sorted(
+        asteroids,
+        key=lambda asteroid: asteroid['diameter_max_m'],
+        reverse=True
+    )
+
+
+def sort_asteroids_by_velocity(asteroids):
+    return sorted(
+        asteroids,
+        key=lambda asteroid: asteroid['velocity_kmh'],
+        reverse=True
+    )
+
+
+def sort_asteroids(asteroids, sort_option):
+    if sort_option == "distance":
+        return sort_asteroids_by_distance(asteroids)
+    if sort_option == "diameter":
+        return sort_asteroids_by_diameter(asteroids)
+    if sort_option == "velocity":
+        return sort_asteroids_by_velocity(asteroids)
+    return asteroids
