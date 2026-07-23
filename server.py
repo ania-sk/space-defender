@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request
 from nasa_api import fetch_asteroids, format_asteroid_list, sort_asteroids, get_top_asteroids
-from datetime import date
+from datetime import date, datetime
 
 app = Flask(__name__)
 
@@ -25,6 +25,15 @@ def home():
 @app.template_filter()
 def number_format(value):
     return f"{value:,.0f}".replace(",", " ")
+
+
+@app.template_filter()
+def date_format(value):
+    if not value:
+        return ""
+
+    date = datetime.strptime(value, "%Y-%m-%d")
+    return date.strftime("%d.%m.%Y")
 
 
 if __name__ == "__main__":

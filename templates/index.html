@@ -49,14 +49,44 @@
             Track asteroids approaching Earth using NASA data
           </p>
           <p>
-            Showing objects for:
-            <strong>{{ selected_date }}</strong>
+            Showing asteroids for:
+            <strong>{{ selected_date | date_format }}</strong>
           </p>
           <ul class="actions">
             <li>
               <a href="#asteroids" class="button scrolly">Explore asteroids</a>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <!-- Date selector -->
+      <section id="date-selector" class="wrapper style3 fade-up">
+        <div class="inner">
+          <h2>Explore asteroids</h2>
+
+          <p>Choose a date to explore asteroids passing near Earth.</p>
+
+          <form method="POST">
+            <div class="fields">
+              <div class="field half">
+                <label for="date">Observation date</label>
+                <input
+                  type="date"
+                  id="date"
+                  name="date"
+                  value="{{ selected_date }}"
+                  class="date-input"
+                />
+              </div>
+            </div>
+
+            <ul class="actions">
+              <li>
+                <button type="submit" class="button primary">Search</button>
+              </li>
+            </ul>
+          </form>
         </div>
       </section>
 
