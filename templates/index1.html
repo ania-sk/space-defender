@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Space Defender</title>
+  </head>
+
+  <body>
+    <h1>🚀 Space Defender</h1>
+    <p>Near Earth Object Explorer</p>
+    <form method="POST">
+      <label for="date">Choose date:</label>
+      <input type="date" id="date" name="date" value="{{selected_date}}" />
+
+      <label for="sort">Sort by:</label>
+      <select name="sort" id="sort">
+        {% if sort_option == "distance" %}
+        <option value="distance" selected>Closest to Earth</option>
+        {% else %}
+        <option value="distance">Closest to Earth</option>
+        {% endif %} {% if sort_option == "diameter" %}
+        <option value="diameter" selected>Largest</option>
+        {% else %}
+        <option value="diameter">Largest</option>
+        {% endif %} {% if sort_option == "velocity" %}
+        <option value="velocity" selected>Fastest</option>
+        {% else %}
+        <option value="velocity">Fastest</option>
+        {% endif %}
+      </select>
+      <button type="submit">Search</button>
+    </form>
+    <ul>
+      {% for asteroid in asteroid_list %}
+      <li>
+        {{ asteroid.name }} - {{ asteroid.distance_km | number_format}} km - {%
+        if asteroid.hazardous %} ⚠️ Hazardous {% else %} 🟢 Safe {% endif %} -
+        {{asteroid.velocity_kmh | number_format}} km/h - {{
+        asteroid.diameter_min_m | number_format}} - {{ asteroid.diameter_max_m |
+        number_format}} m
+      </li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
