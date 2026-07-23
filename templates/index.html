@@ -90,7 +90,7 @@
         </div>
       </section>
 
-      <!-- asteroids -->
+      <!-- top asteroids -->
       <section id="asteroids" class="wrapper style2 spotlights">
         <section>
           <a href="#" class="image"
@@ -101,12 +101,15 @@
           /></a>
           <div class="content">
             <div class="inner">
-              <h2>Closest asteroid</h2>
+              <h2>
+                <span class="icon solid fa-crosshairs"></span>
+                Closest asteroid
+              </h2>
               <p>{{ top_asteroids["closest"].name }}</p>
-              <p>
+              <label>
                 Distance: {{ top_asteroids["closest"].distance_km |
                 number_format }} km
-              </p>
+              </label>
 
               <p>
                 Velocity: {{top_asteroids["closest"].velocity_kmh |
@@ -133,7 +136,10 @@
           /></a>
           <div class="content">
             <div class="inner">
-              <h2>Largest asteroid</h2>
+              <h2>
+                <span class="icon solid fa-ruler"></span>
+                Largest asteroid
+              </h2>
               <p>{{ top_asteroids["largest"].name }}</p>
               <p>
                 Distance: {{ top_asteroids["largest"].distance_km |
@@ -144,11 +150,11 @@
                 Velocity: {{top_asteroids["largest"].velocity_kmh |
                 number_format}} km/h
               </p>
-              <p>
+              <label>
                 Diameter: {{ top_asteroids["largest"].diameter_min_m |
                 number_format}} - {{ top_asteroids["largest"].diameter_max_m |
                 number_format}} m
-              </p>
+              </label>
               <p>
                 {% if top_asteroids["largest"].hazardous %} ⚠️ Hazardous {% else
                 %} 🟢 Safe {% endif %}
@@ -165,7 +171,7 @@
           /></a>
           <div class="content">
             <div class="inner">
-              <h2>Fastest asteroid</h2>
+              <h2><span class="icon solid fa-bolt"></span> Fastest asteroid</h2>
               <p>{{ top_asteroids["fastest"].name }}</p>
 
               <p>
@@ -173,10 +179,10 @@
                 number_format }} km
               </p>
 
-              <p>
+              <label>
                 Velocity: {{top_asteroids["fastest"].velocity_kmh |
                 number_format}} km/h
-              </p>
+              </label>
               <p>
                 Diameter: {{ top_asteroids["fastest"].diameter_min_m |
                 number_format}} - {{ top_asteroids["fastest"].diameter_max_m |
@@ -194,64 +200,43 @@
       <!-- stats -->
       <section id="stats" class="wrapper style3 fade-up">
         <div class="inner">
-          <h2>Mission data</h2>
+          <h2>Asteroid statistics</h2>
           <p>
             Explore near Earth objects detected by NASA. Analyze their distance,
             speed and size.
           </p>
           <div class="features">
             <section>
-              <span class="icon solid major fa-code"></span>
-              <h3>Lorem ipsum amet</h3>
-              <p>
-                Phasellus convallis elit id ullam corper amet et pulvinar. Duis
-                aliquam turpis mauris, sed ultricies erat dapibus.
-              </p>
+              <span class="icon solid major fa-meteor"></span>
+              <h3>Total asteroids</h3>
+              <p>{{statistics.total}}</p>
             </section>
             <section>
-              <span class="icon solid major fa-lock"></span>
-              <h3>Aliquam sed nullam</h3>
-              <p>
-                Phasellus convallis elit id ullam corper amet et pulvinar. Duis
-                aliquam turpis mauris, sed ultricies erat dapibus.
-              </p>
+              <span class="icon solid major fa-exclamation-triangle"></span>
+              <h3>Hazardous objects</h3>
+              <p>{{statistics.hazardous}}</p>
             </section>
             <section>
-              <span class="icon solid major fa-cog"></span>
-              <h3>Sed erat ullam corper</h3>
-              <p>
-                Phasellus convallis elit id ullam corper amet et pulvinar. Duis
-                aliquam turpis mauris, sed ultricies erat dapibus.
-              </p>
+              <span class="icon solid major fa-ruler"></span>
+              <h3>Largest diameter</h3>
+              <p>{{statistics.largest_diameter | number_format}} m</p>
             </section>
             <section>
-              <span class="icon solid major fa-desktop"></span>
-              <h3>Veroeros quis lorem</h3>
-              <p>
-                Phasellus convallis elit id ullam corper amet et pulvinar. Duis
-                aliquam turpis mauris, sed ultricies erat dapibus.
-              </p>
+              <span class="icon solid major fa-tachometer-alt"></span>
+              <h3>Highest velocity</h3>
+              <p>{{statistics.fastest_velocity | number_format}} km/h</p>
             </section>
             <section>
-              <span class="icon solid major fa-link"></span>
-              <h3>Urna quis bibendum</h3>
-              <p>
-                Phasellus convallis elit id ullam corper amet et pulvinar. Duis
-                aliquam turpis mauris, sed ultricies erat dapibus.
-              </p>
+              <span class="icon solid major fa-chart-line"></span>
+              <h3>Average velocity</h3>
+              <p>{{statistics.average_velocity | number_format}} km/h</p>
             </section>
             <section>
-              <span class="icon major fa-gem"></span>
-              <h3>Aliquam urna dapibus</h3>
-              <p>
-                Phasellus convallis elit id ullam corper amet et pulvinar. Duis
-                aliquam turpis mauris, sed ultricies erat dapibus.
-              </p>
+              <span class="icon solid major fa-crosshairs"></span>
+              <h3>Closest distance</h3>
+              <p>{{statistics.closest_distance | number_format}} km</p>
             </section>
           </div>
-          <ul class="actions">
-            <li><a href="generic.html" class="button">Learn more</a></li>
-          </ul>
         </div>
       </section>
 

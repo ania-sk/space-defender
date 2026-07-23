@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-from nasa_api import fetch_asteroids, format_asteroid_list, sort_asteroids, get_top_asteroids
+from nasa_api import fetch_asteroids, format_asteroid_list, sort_asteroids, get_top_asteroids, get_statistics
 from datetime import date, datetime
 
 app = Flask(__name__)
@@ -18,8 +18,15 @@ def home():
     asteroid_list = format_asteroid_list(asteroids)
     top_asteroids = get_top_asteroids(asteroid_list)
     sorted_asteroid_list = sort_asteroids(asteroid_list, sort_option)
+    statistics = get_statistics(asteroid_list)
 
-    return render_template('index.html', sorted_asteroid_list=sorted_asteroid_list, selected_date=selected_date, sort_option=sort_option, top_asteroids=top_asteroids)
+    return render_template(
+        'index.html',
+        sorted_asteroid_list=sorted_asteroid_list,
+        selected_date=selected_date,
+        sort_option=sort_option,
+        statistics=statistics,
+        top_asteroids=top_asteroids)
 
 
 @app.template_filter()

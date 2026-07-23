@@ -79,3 +79,24 @@ def sort_asteroids(asteroids, sort_option):
     if sort_option == "velocity":
         return sort_asteroids_by_velocity(asteroids)
     return asteroids
+
+
+def get_statistics(asteroids):
+    return {
+        "total": len(asteroids),
+        "hazardous": sum(
+            asteroid["hazardous"] for asteroid in asteroids
+        ),
+        "closest_distance": min(
+            asteroid["distance_km"] for asteroid in asteroids
+        ),
+        "largest_diameter": max(
+            asteroid["diameter_max_m"] for asteroid in asteroids
+        ),
+        "fastest_velocity": max(
+            asteroid["velocity_kmh"] for asteroid in asteroids
+        ),
+        "average_velocity": sum(
+            asteroid["velocity_kmh"] for asteroid in asteroids
+        ) / len(asteroids)
+    }
