@@ -40,5 +40,12 @@ def format_asteroid_list(asteroids):
     return asteroid_list
 
 
+def sort_asteroids_by_distance(asteroids):
+    return sorted(
+        asteroids,
+        key=lambda asteroid: asteroid['distance_km']
+    )
+
+
 def format_number(number):
     return f"{number:,.0f}".replace(",", " ")
