@@ -24,10 +24,10 @@ def format_asteroid_info(asteroid):
     return {
         'name': asteroid['name'],
         'hazardous': asteroid['is_potentially_hazardous_asteroid'],
-        'distance_km': float(approach["miss_distance"]['kilometers']),
-        'velocity_kmh': float(approach["relative_velocity"]['kilometers_per_hour']),
-        'diameter_min_m': float(diameter['estimated_diameter_min']),
-        'diameter_max_m': float(diameter['estimated_diameter_max'])
+        'distance_km': format_number(float(approach["miss_distance"]['kilometers'])),
+        'velocity_kmh': format_number(float(approach["relative_velocity"]['kilometers_per_hour'])),
+        'diameter_min_m': format_number(float(diameter['estimated_diameter_min'])),
+        'diameter_max_m': format_number(float(diameter['estimated_diameter_max']))
     }
 
 
@@ -38,3 +38,7 @@ def format_asteroid_list(asteroids):
         asteroid_list.append(format_asteroid_info(asteroid))
 
     return asteroid_list
+
+
+def format_number(number):
+    return f"{number:,.0f}".replace(",", " ")
