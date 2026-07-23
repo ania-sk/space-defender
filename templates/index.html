@@ -17,7 +17,8 @@
       {% for asteroid in asteroid_list %}
       <li>
         {{ asteroid.name }} - {{ asteroid.distance_km }} km -
-        {{asteroid.hazardous}} - {{asteroid.velocity_kmh}} km/h
+        {{asteroid.hazardous}} - {{asteroid.velocity_kmh}} km/h - {{
+        asteroid.diameter_min_m }} - {{ asteroid.diameter_max_m }} m
       </li>
       {% endfor %}
     </ul>
