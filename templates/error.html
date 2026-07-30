@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Space Defender - Error</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}"
+    />
+
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/noscript.css') }}"
+      />
+    </noscript>
+  </head>
+
+  <body class="is-preload">
+    <section class="wrapper style3 fade-up">
+      <div class="inner">
+        <h2>
+          <span class="icon solid fa-exclamation-triangle"></span>
+          Something went wrong
+        </h2>
+
+        <p>We are unable to load Space Defender right now.</p>
+
+        <p>Please try again later.</p>
+
+        <ul class="actions">
+          <li>
+            <a href="/" class="button primary"> Back to home </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/browser.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/breakpoints.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/util.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

@@ -95,6 +95,23 @@
           </form>
         </div>
       </section>
+      <!-- ERROR HENDLER -->
+      {% if api_error %}
+
+      <section class="wrapper style3 fade-up">
+        <div class="inner">
+          <h2>
+            <span class="icon solid fa-exclamation-triangle"></span>
+            Data temporarily unavailable
+          </h2>
+
+          <p>We couldn't retrieve asteroid data from NASA right now.</p>
+
+          <p>Please try again later.</p>
+        </div>
+      </section>
+
+      {% else %}
 
       <!-- top asteroids -->
       <section id="asteroids" class="wrapper style2 spotlights">
@@ -314,6 +331,7 @@
           </div>
         </div>
       </section>
+      {% endif %}
     </div>
 
     <!-- Footer -->
