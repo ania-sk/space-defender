@@ -1,19 +1,53 @@
 import requests
 from dotenv import load_dotenv
 import os
+from exceptions import NASAApiError
 
 load_dotenv()
 API_KEY = os.getenv("NASA_API_KEY")
-nasa_url = "https://api.nasa.gov/neo/rest/v1/feed"
+NASA_URL = "https://api.nasa.gov/neo/rest/v1/feed"
 
 
 def fetch_asteroids(date):
-    response = requests.get(
-        nasa_url, params={"start_date": date, "api_key": API_KEY})
+    try:
+        response = requests.get(
+            NASA_URL,
+            params={
+                "start_date": date,
+                "end_date": date,
+                "api_key": API_KEY})
 
-    data = response.json()
+    except requests.exceptions.Timeout:
+        raise NASAApiError(
+            "NASA service timeout"
+        )
 
-    return data["near_earth_objects"][date]
+    except requests.exceptions.ConnectionError:
+        raise NASAApiError(
+            "Unable to connect to NASA service"
+        )
+
+    if response.status_code == 429:
+        raise NASAApiError(
+            "NASA API request limit exceeded"
+        )
+
+    if response.status_code == 403:
+        raise NASAApiError(
+            "NASA API key rejected"
+        )
+
+    if response.status_code != 200:
+        raise NASAApiError(
+            f"NASA service unavailable ({response.status_code})"
+        )
+
+    try:
+        data = response.json()
+    except ValueError:
+        raise NASAApiError("Invalid response from NASA")
+
+    return data.get("near_earth_objects", {}).get(date, [])
 
 
 def format_asteroid_info(asteroid):
