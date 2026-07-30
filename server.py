@@ -27,8 +27,8 @@ def home():
         sorted_asteroid_list = sort_asteroids(asteroid_list, sort_option)
         statistics = get_statistics(asteroid_list)
 
-    except NASAApiError as error:
-        api_error = str(error)
+    except NASAApiError:
+        api_error = "NASA data is temporarily unavailable. Please try again later."
 
     return render_template(
         'index.html',
@@ -46,6 +46,14 @@ def internal_error(error):
         "error.html",
         message="Something went wrong."
     ), 500
+
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template(
+        "error.html",
+        message="The page you are looking for does not exist."
+    ), 404
 
 
 @app.template_filter()
