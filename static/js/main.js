@@ -52,15 +52,6 @@
   if ($sidebar.length > 0) {
     var $sidebar_a = $sidebar.find("a");
 
-    // Mobile menu toggle.
-    $menuToggle.on("click", function () {
-      $body.toggleClass("menu-open");
-
-      var isOpen = $body.hasClass("menu-open");
-
-      $(this).attr("aria-expanded", isOpen);
-    });
-
     $sidebar_a
       .addClass("scrolly")
       .on("click", function () {

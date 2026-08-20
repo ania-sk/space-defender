@@ -4159,6 +4159,9 @@ body.is-preload #sidebar nav ul li {
   /* Show navigation after clicking hamburger */
   body.menu-open #sidebar {
     transform: translateY(0);
+    height: auto;
+    max-height: 100vh;
+    overflow-y: auto;
   }
 
   /* Mobile navigation layout */
